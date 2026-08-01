@@ -25,6 +25,9 @@ Three connected assignments that walk from the roofline model down to CUDA graph
 
 **HW2.** Total speedup **2.99x** (greedy decode, batch 1, 128 new tokens). The honest surprise: the KV cache — which removes ~85x of *wasted compute* — bought only **1.27x**, because the loop was launch-bound, not compute-bound. The rest came from `torch.compile`. And bf16 was a *loss* at this batch-1 tiny-model shape; I kept it out of the final config. The before/after profiler traces are in [results/hw2/](results/hw2/) (gzipped — open them in [Perfetto](https://ui.perfetto.dev/) or `chrome://tracing`).
 
+<img src="assets/hw2_speedup_ladder.png" width="640" alt="HW2 speedup ladder: baseline 1.00x, +KV cache 1.27x, +torch.compile 2.99x">
+
+
 **HW3.** Per-launch overhead measured at **6.31 us** — visible as the flat floor below: tiny elementwise ops cost the same regardless of size until the data gets big enough for bandwidth to take over.
 
 ![Launch overhead](results/hw3/launch_overhead.png)
@@ -40,7 +43,10 @@ With dozens of kernel launches per decode step, launches alone explain most of t
 ## What bit me
 
 - **`pip install torch==2.12.1` pulls `+cu130` wheels**, which the Nebius `ubuntu22.04-cuda12` image (driver 550 = CUDA 12.4) cannot run. Fix: install from the `whl/cu126` index — runs via minor-version compatibility.
-- **Probe `torch.compile` before the metered run.** A one-liner compile test (plus `build-essential`, a working `triton` import, and a writable `TORCHINDUCTOR_CACHE_DIR`) is the difference between a graded result and the "compiled beats eager" lesson silently vanishing mid-session.
+- **Probe `torch.compile` before the metered run.** A one-liner compile test (plus `build-essential`, a working `triton` import, and a writable `TORCHINDUCTOR_CACHE_DIR`) is the difference between a graded result and the "compiled beats eager" lesson silently vanishing mid-session:
+
+  <img src="assets/probe_card.png" width="640" alt="The 10-second probe: assert cuda available, print device name, compile a lambda — on a fresh H100 the first assert can fail with no error, just wrong wheels">
+
 - An earlier exercise lost points on an L40 — graded numbers come from the GPU the spec assumes. H100 or don't bother.
 
 ## Reproduce it
