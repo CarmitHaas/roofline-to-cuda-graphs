@@ -25,7 +25,11 @@ Three connected assignments that walk from the roofline model down to CUDA graph
 
 **HW2.** Total speedup **2.99x** (greedy decode, batch 1, 128 new tokens). The honest surprise: the KV cache — which removes ~85x of *wasted compute* — bought only **1.27x**, because the loop was launch-bound, not compute-bound. The rest came from `torch.compile`. And bf16 was a *loss* at this batch-1 tiny-model shape; I kept it out of the final config.
 
-**HW3.** Per-launch overhead measured at **6.31 us**. With ~30 kernels per decode step, launches alone explain most of the eager step time — which is why replaying the whole step as one CUDA graph wins:
+**HW3.** Per-launch overhead measured at **6.31 us** — visible as the flat floor below: tiny elementwise ops cost the same regardless of size until the data gets big enough for bandwidth to take over.
+
+![Launch overhead](results/hw3/launch_overhead.png)
+
+With dozens of kernel launches per decode step, launches alone explain most of the eager step time — which is why replaying the whole step as one CUDA graph wins:
 
 ![HW3 step latency](charts/hw3_step_latency.png)
 
