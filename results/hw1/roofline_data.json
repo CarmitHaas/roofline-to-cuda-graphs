@@ -1,0 +1,80 @@
+{
+  "spec": "H100 SXM",
+  "dtype": "torch.bfloat16",
+  "peak_tflops": 989.0,
+  "peak_bw_tbps": 3.35,
+  "points": [
+    {
+      "label": "elementwise",
+      "series": "memory-bound",
+      "ai": 0.25,
+      "achieved_tflops": 0.6518076585447286
+    },
+    {
+      "label": "K=1",
+      "series": "compute-K (eager)",
+      "ai": 0.5,
+      "achieved_tflops": 0.6591252368510879
+    },
+    {
+      "label": "K=4",
+      "series": "compute-K (eager)",
+      "ai": 2.0,
+      "achieved_tflops": 0.6681253984438297
+    },
+    {
+      "label": "K=16",
+      "series": "compute-K (eager)",
+      "ai": 8.0,
+      "achieved_tflops": 0.6694669045376054
+    },
+    {
+      "label": "K=64",
+      "series": "compute-K (eager)",
+      "ai": 32.0,
+      "achieved_tflops": 0.6698071876311618
+    },
+    {
+      "label": "K=1",
+      "series": "compute-K (compiled)",
+      "ai": 0.5,
+      "achieved_tflops": 0.7120672629471814
+    },
+    {
+      "label": "K=4",
+      "series": "compute-K (compiled)",
+      "ai": 2.0,
+      "achieved_tflops": 2.8417079133977996
+    },
+    {
+      "label": "K=16",
+      "series": "compute-K (compiled)",
+      "ai": 8.0,
+      "achieved_tflops": 11.71200660052738
+    },
+    {
+      "label": "K=64",
+      "series": "compute-K (compiled)",
+      "ai": 32.0,
+      "achieved_tflops": 47.9835693591546
+    },
+    {
+      "label": "N=1024",
+      "series": "matmul-N",
+      "ai": 341.3333333333333,
+      "achieved_tflops": 205.26354211452306
+    },
+    {
+      "label": "N=2048",
+      "series": "matmul-N",
+      "ai": 682.6666666666666,
+      "achieved_tflops": 696.0417225350204
+    },
+    {
+      "label": "N=4096",
+      "series": "matmul-N",
+      "ai": 1365.3333333333333,
+      "achieved_tflops": 803.9487186980095
+    }
+  ]
+}
