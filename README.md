@@ -23,7 +23,7 @@ Three connected assignments that walk from the roofline model down to CUDA graph
 | compute-K eager, any K | ~0.67 TFLOP/s | flat — memory round-trips dominate |
 | compute-K compiled, K=64 | 48 TFLOP/s | fusion removes the round-trips |
 
-**HW2.** Total speedup **2.99x** (greedy decode, batch 1, 128 new tokens). The honest surprise: the KV cache — which removes ~85x of *wasted compute* — bought only **1.27x**, because the loop was launch-bound, not compute-bound. The rest came from `torch.compile`. And bf16 was a *loss* at this batch-1 tiny-model shape; I kept it out of the final config.
+**HW2.** Total speedup **2.99x** (greedy decode, batch 1, 128 new tokens). The honest surprise: the KV cache — which removes ~85x of *wasted compute* — bought only **1.27x**, because the loop was launch-bound, not compute-bound. The rest came from `torch.compile`. And bf16 was a *loss* at this batch-1 tiny-model shape; I kept it out of the final config. The before/after profiler traces are in [results/hw2/](results/hw2/) (gzipped — open them in [Perfetto](https://ui.perfetto.dev/) or `chrome://tracing`).
 
 **HW3.** Per-launch overhead measured at **6.31 us** — visible as the flat floor below: tiny elementwise ops cost the same regardless of size until the data gets big enough for bandwidth to take over.
 

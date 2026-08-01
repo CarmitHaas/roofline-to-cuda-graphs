@@ -21,3 +21,6 @@ linkedin/
 .DS_Store
 .idea/
 .vscode/
+
+# HW2 traces tracked gzipped instead
+!results/hw2/*.json.gz
